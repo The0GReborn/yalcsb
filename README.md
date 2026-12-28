@@ -1,7 +1,7 @@
 <h1 align="center">YALCSB</h1>
 <p align="center"><b>Yet Another Lightweight and Cool Status Bar</b><br>v1.0.00 for Windows</p>
 
-[YALCSB](docs/assets/readme/yalcsb-hero.png)
+![YALCSB](docs/assets/readme/yalcsb-hero.png)
 
 Hey! YALCSB is a status bar for Windows. It sits at the edge of your screen and keeps the things you check all day within one click: your apps, search, volume, memory, CPU, weather, the clock and so on.
 
@@ -13,7 +13,7 @@ Hey! YALCSB is a status bar for Windows. It sits at the edge of your screen and 
 
 **See what's eating your RAM.** Open the memory or CPU popup, click the little arrow, and a panel slides out with the top processes. Apps like Chrome fold into one row that you can expand. Hover over anything and you get a Kill button.
 
-[Process panel](docs/assets/readme/yalcsb-process-panel.png)
+![Process panel](docs/assets/readme/yalcsb-process-panel.png)
 
 **Set it up without editing YAML.** A setup wizard walks you through the widgets, fonts and features on first launch. Later, use **Settings** in the tray menu.
 
