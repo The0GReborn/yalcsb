@@ -5,9 +5,9 @@ build-backend = "hatchling.build"
 [project]
 name = "YALCSB"
 dynamic = ["version"]
-description = "Yet Another Status Bar - A highly configurable Windows status bar written in Python."
+description = "Yet Another Lightweight and Cool Status Bar for Windows, a fork of YASB."
 authors = [
-    { name = "AmN" },
+    { name = "The0GReborn" },
 ]
 license = "MIT"
 readme = "README.md"
