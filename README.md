@@ -28,7 +28,7 @@ Hey! YALCSB is a status bar for Windows. It sits at the edge of your screen and 
 
 ## Getting started
 
-You'll need Windows 10 or 11 and Python 3.14.
+You'll need Windows 10 or 11 and Python 3.14 on the uncompiled version only.
 
 ```powershell
 python -m venv .venv

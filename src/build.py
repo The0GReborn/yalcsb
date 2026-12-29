@@ -2,6 +2,7 @@ import datetime
 import os
 
 from cx_Freeze import Executable, setup  # pyright: ignore[reportUnknownVariableType, reportMissingTypeStubs]
+from cx_Freeze.command.bdist_msi import add_data, bdist_msi  # pyright: ignore
 
 from core.utils.system import detect_architecture
 from settings import APP_ID, BUILD_VERSION, RELEASE_CHANNEL
@@ -59,6 +60,47 @@ build_options = {
     ],
 }
 
+def write_license_rtf():
+    """The installer's license page needs RTF, so convert LICENSE."""
+    with open("../LICENSE", encoding="utf-8") as f:
+        text = f.read()
+    text = text.replace("\\", "\\\\").replace("{", "\\{").replace("}", "\\}")
+    body = "".join(c if ord(c) < 128 else f"\\u{ord(c)}?" for c in text).replace("\n", "\\par\n")
+    os.makedirs("build", exist_ok=True)
+    with open("build/license.rtf", "w", encoding="ascii") as f:
+        f.write("{\\rtf1\\ansi{\\fonttbl{\\f0 Segoe UI;}}\\f0\\fs18 " + body + "}")
+    return "build/license.rtf"
+
+
+class InstallerWithLogo(bdist_msi):
+    """Adds the YALCSB icon and an "Open YALCSB" checkbox to the last screen."""
+
+    def add_exit_dialog(self):
+        super().add_exit_dialog()
+        self.run_sql(
+            "UPDATE `Control` SET `Text`='Open YALCSB' WHERE `Dialog_`='ExitDialog' AND `Control`='LaunchOnFinish'"
+        )
+        # Replace the launch event so it can't fire after an uninstall
+        self.run_sql("DELETE FROM `ControlEvent` WHERE `Dialog_`='ExitDialog' AND `Event`='DoAction'")
+        add_data(
+            self.db,
+            "ControlEvent",
+            [("ExitDialog", "Finish", "DoAction", "VSDCA_Launch", 'LAUNCHAPP=1 AND MaintenanceForm_Action<>"Remove"', 0)],
+        )
+        # Visible, fixed size, 48px icon
+        icon_style = 0x00000001 | 0x00100000 | 0x00600000
+        add_data(
+            self.db,
+            "Control",
+            [("ExitDialog", "Logo", "Icon", 167, 80, 36, 36, icon_style, None, "AppLogo", None, None)],
+        )
+
+    def run_sql(self, query):
+        view = self.db.OpenView(query)
+        view.Execute(None)
+        view.Close()
+
+
 directory_table = [
     ("ProgramMenuFolder", "TARGETDIR", "."),
     ("MyProgramMenu", "ProgramMenuFolder", "."),
@@ -71,6 +113,9 @@ msi_data = {
     ],
     "Icon": [
         ("IconId", icon_ico),
+    ],
+    "Binary": [
+        ("AppLogo", icon_ico),
     ],
     "Registry": [
         ("AppUserModelId", -1, f"Software\\Classes\\AppUserModelId\\{APP_ID}", "DisplayName", "YALCSB", "TARGETDIR"),
@@ -98,6 +143,8 @@ msi_data = {
 bdist_msi_options = {
     "data": msi_data,
     "install_icon": icon_ico,
+    "launch_on_finish": True,
+    "license_file": write_license_rtf(),
     "upgrade_code": "{338ca451-d5bf-4f51-b993-76923686b6b1}",
     "add_to_path": True,
     "dist_dir": "dist/out",
@@ -152,6 +199,7 @@ setup(
     author="AmN",
     description="YALCSB",
     executables=executables,
+    cmdclass={"bdist_msi": InstallerWithLogo},
     options={
         "build_exe": build_options,
         "bdist_msi": bdist_msi_options,

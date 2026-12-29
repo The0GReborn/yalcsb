@@ -2,7 +2,7 @@
 
 DEFAULT_WIDGETS = {'home': {'type': 'yalcsb.home.HomeWidget',
           'options': {'label': '<span>home|\ue8a9</span>',
-                      'menu_list': [{'title': 'Task Manager', 'path': 'taskmgr.exe'}],
+                      'menu_list': [],
                       'system_menu': True,
                       'power_menu': True,
                       'blur': True,
