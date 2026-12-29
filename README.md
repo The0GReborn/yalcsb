@@ -31,7 +31,7 @@ It sits at the edge of your screen, keeping your applications, search, system st
 
 ## Getting started
 
-**You'll need Windows 10 or 11 and Python 3.14 for both versions.**
+**You'll need Windows 10 or 11 and Python 3.14 for the uncompiled version**
 
 ### With the compiled installer
 
